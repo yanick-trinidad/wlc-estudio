@@ -60,6 +60,8 @@ export function ReservationModal({
     if (!open) return;
     setError(null);
 
+    const defaultArtist = tatuadores.find((t) => t.activo) ?? tatuadores[0] ?? null;
+
     if (mode === "create") {
       setCliente("");
       setTelefono("");
@@ -68,8 +70,10 @@ export function ReservationModal({
       setTrabajoRealizado("");
       setCantidad("");
       setEstado("Realizado");
-      setTatuadorId("");
-      setPorcentajeComision("0");
+      setTatuadorId(defaultArtist?.id ?? "");
+      setPorcentajeComision(
+        defaultArtist ? String(defaultArtist.porcentaje_comision) : "0"
+      );
     } else if (reservacion) {
       setCliente(reservacion.cliente);
       setTelefono(reservacion.telefono ?? "");
@@ -80,10 +84,16 @@ export function ReservationModal({
         reservacion.cantidad > 0 ? String(reservacion.cantidad) : ""
       );
       setEstado(mode === "complete" ? "Realizado" : reservacion.estado);
-      setTatuadorId(reservacion.tatuador_id ?? "");
-      setPorcentajeComision(String(reservacion.porcentaje_comision ?? 0));
+      const assignedId = reservacion.tatuador_id ?? defaultArtist?.id ?? "";
+      const assignedPct = reservacion.tatuador_id
+        ? Number(reservacion.porcentaje_comision ?? 0)
+        : defaultArtist
+          ? defaultArtist.porcentaje_comision
+          : 0;
+      setTatuadorId(assignedId);
+      setPorcentajeComision(String(assignedPct));
     }
-  }, [open, mode, reservacion, defaultDate]);
+  }, [open, mode, reservacion, defaultDate, tatuadores]);
 
   useEffect(() => {
     if (open && mode === "complete") {
