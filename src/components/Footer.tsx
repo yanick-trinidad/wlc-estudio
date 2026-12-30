@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { MessageCircle, Lock, Clock, Instagram } from "lucide-react";
+import { MessageCircle, Clock, Instagram } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { buildGeneralInquiryWhatsAppUrl } from "@/lib/whatsapp";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
@@ -64,13 +63,6 @@ export function Footer() {
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
               WhatsApp
             </a>
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-obsidian px-3.5 py-2 text-xs font-medium text-slateink transition-colors hover:border-gold/40 hover:text-gold"
-            >
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              Panel Admin
-            </Link>
           </div>
         </div>
 

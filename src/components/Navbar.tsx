@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Lock, Calendar, Instagram } from "lucide-react";
+import { Menu, X, Calendar, Instagram } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
 
@@ -67,14 +67,6 @@ export function Navbar() {
           >
             <Instagram className="h-4 w-4" aria-hidden="true" />
           </a>
-          <Link
-            href="/admin"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-slateink transition-colors hover:border-gold/40 hover:text-gold"
-            title="Panel de Administración"
-          >
-            <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-            Admin
-          </Link>
           <a href="#reservar" className="btn-gold px-4 py-2 text-xs uppercase tracking-wider">
             <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
             Agendar cita
@@ -130,14 +122,6 @@ export function Navbar() {
               <Instagram className="h-4 w-4" aria-hidden="true" />
               Instagram {INSTAGRAM_HANDLE}
             </a>
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 px-4 py-2.5 text-xs font-medium text-slateink transition-colors hover:border-gold/40 hover:text-gold"
-            >
-              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-              Panel de Administración
-            </Link>
           </nav>
         </div>
       )}
