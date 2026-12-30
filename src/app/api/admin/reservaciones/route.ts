@@ -87,8 +87,13 @@ export async function GET(request: Request) {
 
     if (error) {
       console.error("[GET /api/admin/reservaciones] Supabase error:", error);
+      const detail = [error.code, error.message].filter(Boolean).join(" — ");
       return NextResponse.json(
-        { error: "Error al consultar las reservaciones en Supabase." },
+        {
+          error: detail
+            ? `Error al consultar Supabase: ${detail}`
+            : "Error al consultar las reservaciones en Supabase.",
+        },
         { status: 500 }
       );
     }
@@ -210,8 +215,13 @@ export async function POST(request: Request) {
 
     if (error) {
       console.error("[POST /api/admin/reservaciones] Supabase error:", error);
+      const detail = [error.code, error.message].filter(Boolean).join(" — ");
       return NextResponse.json(
-        { error: "No se pudo registrar el trabajo en la base de datos." },
+        {
+          error: detail
+            ? `Error al guardar en Supabase: ${detail}`
+            : "No se pudo registrar el trabajo en la base de datos.",
+        },
         { status: 500 }
       );
     }

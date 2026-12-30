@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 function getSupabaseUrl(): string {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
   if (!url) {
     throw new Error(
       "Falta configurar NEXT_PUBLIC_SUPABASE_URL en las variables de entorno."
@@ -15,9 +15,10 @@ function getSupabaseUrl(): string {
  */
 export function getSupabasePublicClient(): SupabaseClient {
   const url = getSupabaseUrl();
-  const publicKey =
+  const publicKey = (
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  )?.trim();
 
   if (!publicKey) {
     throw new Error(
@@ -39,12 +40,13 @@ export function getSupabasePublicClient(): SupabaseClient {
  */
 export function getSupabaseAdminClient(): SupabaseClient {
   const url = getSupabaseUrl();
-  const serverKey =
-    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const serverKey = (
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY
+  )?.trim();
 
-  if (!serverKey) {
+  if (!serverKey || serverKey.startsWith("PEGA_AQUI")) {
     throw new Error(
-      "Falta configurar SUPABASE_SECRET_KEY (o SUPABASE_SERVICE_ROLE_KEY) en las variables de entorno del servidor para el panel administrativo."
+      "Falta configurar una clave real en SUPABASE_SECRET_KEY (Project Settings -> API Keys -> Secret key en Supabase) dentro de las variables de entorno de Vercel."
     );
   }
 

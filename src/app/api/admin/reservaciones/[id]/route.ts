@@ -134,8 +134,13 @@ export async function PATCH(request: Request, context: RouteContext) {
 
     if (error) {
       console.error("[PATCH /api/admin/reservaciones/[id]] Error:", error);
+      const detail = [error.code, error.message].filter(Boolean).join(" — ");
       return NextResponse.json(
-        { error: "No se pudo actualizar la reservación." },
+        {
+          error: detail
+            ? `Error al actualizar en Supabase: ${detail}`
+            : "No se pudo actualizar la reservación.",
+        },
         { status: 500 }
       );
     }
