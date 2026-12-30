@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0a0a0a;
+    color: #ffffff;
+  }
+
+  body {
+    background-color: #0a0a0a;
+    color: #e5e5e5;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(212, 175, 55, 0.28);
+    color: #ffffff;
+  }
+
+  /* Indicador de foco accesible para navegación por teclado */
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+
+  /* Personalización de inputs date/time en modo oscuro */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(78%) sepia(38%) saturate(580%) hue-rotate(8deg) brightness(96%) contrast(92%);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .luxury-card {
+    @apply rounded-2xl border border-gold/20 bg-charcoal shadow-card backdrop-blur-sm;
+  }
+
+  .luxury-input {
+    @apply w-full rounded-xl border border-white/10 bg-obsidian px-4 py-3 text-sm text-white placeholder:text-slateink/70 transition-colors focus:border-gold/70 focus:outline-none focus:ring-2 focus:ring-gold/20;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-gradient px-6 py-3 text-sm font-semibold tracking-wide text-obsidian shadow-gold-sm transition-all duration-200 hover:brightness-110 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-gold/45 bg-gold/5 px-6 py-3 text-sm font-medium tracking-wide text-gold transition-all duration-200 hover:border-gold hover:bg-gold/15 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.26em] text-gold;
+  }
+
+  .gold-divider {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-gold/45 to-transparent;
+  }
+}
