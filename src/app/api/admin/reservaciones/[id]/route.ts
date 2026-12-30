@@ -117,6 +117,33 @@ export async function PATCH(request: Request, context: RouteContext) {
       updates.estado = body.estado;
     }
 
+    if (body.tatuador_id !== undefined) {
+      if (body.tatuador_id === null || body.tatuador_id === "") {
+        updates.tatuador_id = null;
+      } else if (
+        typeof body.tatuador_id === "string" &&
+        UUID_REGEX.test(body.tatuador_id)
+      ) {
+        updates.tatuador_id = body.tatuador_id;
+      } else {
+        return NextResponse.json(
+          { error: "Identificador de tatuador inválido." },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (body.porcentaje_comision !== undefined) {
+      const pct = Number(body.porcentaje_comision);
+      if (!Number.isFinite(pct) || pct < 0 || pct > 100) {
+        return NextResponse.json(
+          { error: "El porcentaje de comisión debe estar entre 0 y 100." },
+          { status: 400 }
+        );
+      }
+      updates.porcentaje_comision = Number(pct.toFixed(2));
+    }
+
     if (Object.keys(updates).length === 0) {
       return NextResponse.json(
         { error: "No se enviaron campos para actualizar." },

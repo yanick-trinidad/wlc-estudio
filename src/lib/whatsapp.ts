@@ -69,3 +69,43 @@ export function buildClientWhatsAppUrl(reservacion: Reservacion): string | null 
 
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
+
+export type PlantillaCRM =
+  | "cotizacion"
+  | "recordatorio"
+  | "curacion"
+  | "nueva_sesion";
+
+/**
+ * Genera mensajes de seguimiento personalizados para clientes del CRM.
+ */
+export function buildCrmFollowUpWhatsAppUrl(
+  telefono: string | null | undefined,
+  nombre: string,
+  plantilla: PlantillaCRM,
+  extra?: { estilo?: string | null; nota?: string | null }
+): string | null {
+  let digits = sanitizePhoneDigits(telefono);
+  if (!digits || digits.length < 10) return null;
+  if (digits.length === 10) digits = `52${digits}`;
+
+  const estiloText = extra?.estilo ? ` en estilo ${extra.estilo}` : "";
+  let message = "";
+
+  switch (plantilla) {
+    case "cotizacion":
+      message = `Hola ${nombre}, te saludamos de *WLC ESTUDIO* ("Arte en tu piel"). Queríamos dar seguimiento a tu cotización${estiloText}. ¿Tienes alguna duda o deseas apartar fecha para tu sesión?`;
+      break;
+    case "recordatorio":
+      message = `Hola ${nombre}, te escribimos de *WLC ESTUDIO* para confirmar tu próxima cita${extra?.nota ? ` (${extra.nota})` : ""}. Recuerda llegar descansado(a) y bien hidratado(a). ¡Te esperamos!`;
+      break;
+    case "curacion":
+      message = `Hola ${nombre}, ¿cómo va la curación de tu tatuaje de *WLC ESTUDIO*? Si tienes cualquier duda sobre cuidados, hidratación o quieres que revisemos cómo está sanando, mándanos foto con toda confianza.`;
+      break;
+    case "nueva_sesion":
+      message = `Hola ${nombre}, ¡qué gusto saludarte de parte de *WLC ESTUDIO*! Tenemos espacios disponibles próximamente por si deseas agendar tu siguiente pieza${estiloText} o un retoque. ¿Te compartimos horarios?`;
+      break;
+  }
+
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}

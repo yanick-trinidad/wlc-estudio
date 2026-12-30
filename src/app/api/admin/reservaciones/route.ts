@@ -98,9 +98,28 @@ export async function GET(request: Request) {
       );
     }
 
+    // Cargar mapa de tatuadores si la tabla ya existe (no bloquea si aún no se corre el SQL incremental)
+    const tatuadoresMap = new Map<string, string>();
+    const { data: tatData, error: tatErr } = await supabase
+      .from("tatuadores")
+      .select("id, nombre");
+    if (!tatErr && tatData) {
+      for (const t of tatData) {
+        tatuadoresMap.set(t.id, t.nombre);
+      }
+    }
+
     const allRows: Reservacion[] = (data ?? []).map((row) => ({
       ...(row as Reservacion),
       cantidad: Number(row.cantidad ?? 0),
+      porcentaje_comision:
+        row.porcentaje_comision !== undefined && row.porcentaje_comision !== null
+          ? Number(row.porcentaje_comision)
+          : 0,
+      tatuador_nombre:
+        row.tatuador_id && tatuadoresMap.has(row.tatuador_id)
+          ? tatuadoresMap.get(row.tatuador_id) ?? null
+          : null,
     }));
 
     // Métricas se calculan sobre todas las citas del día/periodo seleccionado
@@ -162,6 +181,16 @@ export async function POST(request: Request) {
     const estado: EstadoReservacion = isValidEstado(body.estado)
       ? body.estado
       : "Realizado";
+    const tatuadorId =
+      typeof body.tatuador_id === "string" && body.tatuador_id.trim()
+        ? body.tatuador_id.trim()
+        : null;
+    const porcentajeComision =
+      body.porcentaje_comision !== undefined &&
+      body.porcentaje_comision !== null &&
+      body.porcentaje_comision !== ""
+        ? Number(body.porcentaje_comision)
+        : 0;
 
     if (cliente.length < 2) {
       return NextResponse.json(
@@ -198,18 +227,36 @@ export async function POST(request: Request) {
       );
     }
 
+    if (
+      !Number.isFinite(porcentajeComision) ||
+      porcentajeComision < 0 ||
+      porcentajeComision > 100
+    ) {
+      return NextResponse.json(
+        { error: "El porcentaje de comisión debe estar entre 0 y 100." },
+        { status: 400 }
+      );
+    }
+
+    const insertPayload: Record<string, unknown> = {
+      cliente,
+      telefono,
+      fecha,
+      hora: hora.length === 5 ? `${hora}:00` : hora,
+      trabajo_realizado: trabajoRealizado,
+      cantidad: Number(cantidadNum.toFixed(2)),
+      estado,
+    };
+
+    if (tatuadorId) {
+      insertPayload.tatuador_id = tatuadorId;
+      insertPayload.porcentaje_comision = Number(porcentajeComision.toFixed(2));
+    }
+
     const supabase = getSupabaseAdminClient();
     const { data, error } = await supabase
       .from("reservaciones")
-      .insert({
-        cliente,
-        telefono,
-        fecha,
-        hora: hora.length === 5 ? `${hora}:00` : hora,
-        trabajo_realizado: trabajoRealizado,
-        cantidad: Number(cantidadNum.toFixed(2)),
-        estado,
-      })
+      .insert(insertPayload)
       .select("*")
       .single();
 

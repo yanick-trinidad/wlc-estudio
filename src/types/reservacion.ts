@@ -17,6 +17,10 @@ export interface Reservacion {
   trabajo_realizado: string;
   cantidad: number;
   estado: EstadoReservacion;
+  tatuador_id?: string | null;
+  porcentaje_comision?: number;
+  cliente_id?: string | null;
+  tatuador_nombre?: string | null;
   created_at: string;
   updated_at?: string;
 }
@@ -37,6 +41,8 @@ export interface CrearReservacionAdminInput {
   trabajo_realizado: string;
   cantidad: number;
   estado: EstadoReservacion;
+  tatuador_id?: string | null;
+  porcentaje_comision?: number;
 }
 
 export interface ActualizarReservacionInput {
@@ -47,6 +53,8 @@ export interface ActualizarReservacionInput {
   trabajo_realizado?: string;
   cantidad?: number;
   estado?: EstadoReservacion;
+  tatuador_id?: string | null;
+  porcentaje_comision?: number;
 }
 
 export interface ResumenMetricasDia {

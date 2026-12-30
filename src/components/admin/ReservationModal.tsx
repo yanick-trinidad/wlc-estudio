@@ -7,7 +7,12 @@ import {
   type EstadoReservacion,
   type Reservacion,
 } from "@/types/reservacion";
-import { getTodayDateString, normalizeHoraInput } from "@/lib/format";
+import type { Tatuador } from "@/types/erp-crm";
+import {
+  formatMXN,
+  getTodayDateString,
+  normalizeHoraInput,
+} from "@/lib/format";
 
 export type ModalMode = "create" | "edit" | "complete";
 
@@ -16,6 +21,7 @@ interface ReservationModalProps {
   mode: ModalMode;
   defaultDate: string;
   reservacion: Reservacion | null;
+  tatuadores?: Tatuador[];
   onClose: () => void;
   onSaved: () => void;
 }
@@ -32,6 +38,7 @@ export function ReservationModal({
   mode,
   defaultDate,
   reservacion,
+  tatuadores = [],
   onClose,
   onSaved,
 }: ReservationModalProps) {
@@ -42,6 +49,8 @@ export function ReservationModal({
   const [trabajoRealizado, setTrabajoRealizado] = useState("");
   const [cantidad, setCantidad] = useState("0");
   const [estado, setEstado] = useState<EstadoReservacion>("Realizado");
+  const [tatuadorId, setTatuadorId] = useState<string>("");
+  const [porcentajeComision, setPorcentajeComision] = useState<string>("0");
 
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,6 +68,8 @@ export function ReservationModal({
       setTrabajoRealizado("");
       setCantidad("");
       setEstado("Realizado");
+      setTatuadorId("");
+      setPorcentajeComision("0");
     } else if (reservacion) {
       setCliente(reservacion.cliente);
       setTelefono(reservacion.telefono ?? "");
@@ -69,6 +80,8 @@ export function ReservationModal({
         reservacion.cantidad > 0 ? String(reservacion.cantidad) : ""
       );
       setEstado(mode === "complete" ? "Realizado" : reservacion.estado);
+      setTatuadorId(reservacion.tatuador_id ?? "");
+      setPorcentajeComision(String(reservacion.porcentaje_comision ?? 0));
     }
   }, [open, mode, reservacion, defaultDate]);
 
@@ -112,18 +125,27 @@ export function ReservationModal({
           : `/api/admin/reservaciones/${reservacion?.id}`;
       const method = mode === "create" ? "POST" : "PATCH";
 
+      const bodyPayload: Record<string, unknown> = {
+        cliente,
+        telefono,
+        fecha,
+        hora,
+        trabajo_realizado: trabajoRealizado,
+        cantidad: parsedCantidad,
+        estado,
+      };
+
+      if (tatuadores.length > 0) {
+        bodyPayload.tatuador_id = tatuadorId || null;
+        bodyPayload.porcentaje_comision = tatuadorId
+          ? Number(porcentajeComision || 0)
+          : 0;
+      }
+
       const res = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          cliente,
-          telefono,
-          fecha,
-          hora,
-          trabajo_realizado: trabajoRealizado,
-          cantidad: parsedCantidad,
-          estado,
-        }),
+        body: JSON.stringify(bodyPayload),
       });
 
       const payload = (await res.json()) as { error?: string };
@@ -317,6 +339,84 @@ export function ReservationModal({
               />
             </div>
           </div>
+
+          {tatuadores.length > 0 && (
+            <div className="rounded-xl border border-gold/20 bg-obsidian/70 p-3.5">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="admin-tatuador"
+                    className="mb-1 block text-xs font-medium uppercase tracking-wider text-ivory"
+                  >
+                    Tatuador asignado (ERP)
+                  </label>
+                  <select
+                    id="admin-tatuador"
+                    value={tatuadorId}
+                    onChange={(e) => {
+                      const nextId = e.target.value;
+                      setTatuadorId(nextId);
+                      const found = tatuadores.find((t) => t.id === nextId);
+                      setPorcentajeComision(
+                        found ? String(found.porcentaje_comision) : "0"
+                      );
+                    }}
+                    className="luxury-input py-2"
+                  >
+                    <option value="" className="bg-obsidian">
+                      Sin asignar (100 % estudio)
+                    </option>
+                    {tatuadores
+                      .filter((t) => t.activo || t.id === tatuadorId)
+                      .map((t) => (
+                        <option key={t.id} value={t.id} className="bg-obsidian">
+                          {t.nombre} ({t.porcentaje_comision}%)
+                        </option>
+                      ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="admin-comision"
+                    className="mb-1 block text-xs font-medium uppercase tracking-wider text-gold"
+                  >
+                    Comisión (%)
+                  </label>
+                  <input
+                    id="admin-comision"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.5"
+                    disabled={!tatuadorId}
+                    value={porcentajeComision}
+                    onChange={(e) => setPorcentajeComision(e.target.value)}
+                    className="luxury-input py-2 disabled:opacity-50"
+                  />
+                </div>
+              </div>
+
+              {tatuadorId && Number(cantidad || 0) > 0 && (
+                <p className="mt-2 text-[11px] text-slateink">
+                  Pago tatuador:{" "}
+                  <strong className="text-sky-300">
+                    {formatMXN(
+                      (Number(cantidad) * Number(porcentajeComision || 0)) / 100
+                    )}
+                  </strong>{" "}
+                  · Para estudio:{" "}
+                  <strong className="text-gold">
+                    {formatMXN(
+                      Number(cantidad) -
+                        (Number(cantidad) * Number(porcentajeComision || 0)) /
+                          100
+                    )}
+                  </strong>
+                </p>
+              )}
+            </div>
+          )}
 
           <div>
             <label

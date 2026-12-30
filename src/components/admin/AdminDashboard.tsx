@@ -18,15 +18,20 @@ import {
   ExternalLink,
   AlertCircle,
   History,
+  Users,
+  BarChart3,
 } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { StatusBadge } from "./StatusBadge";
 import { ReservationModal, type ModalMode } from "./ReservationModal";
+import { CrmModule } from "./CrmModule";
+import { ErpModule } from "./ErpModule";
 import {
   ESTADOS_RESERVACION,
   type Reservacion,
   type ResumenMetricasDia,
 } from "@/types/reservacion";
+import type { Tatuador } from "@/types/erp-crm";
 import {
   formatFechaES,
   formatHora12h,
@@ -62,6 +67,10 @@ export function AdminDashboard({ adminUser }: AdminDashboardProps) {
   const router = useRouter();
   const today = getTodayDateString();
   const yesterday = getOffsetDateString(-1);
+
+  const [activeTab, setActiveTab] = useState<"citas" | "crm" | "erp">("citas");
+  const [crmPendingCount, setCrmPendingCount] = useState<number>(0);
+  const [tatuadores, setTatuadores] = useState<Tatuador[]>([]);
 
   const [selectedDate, setSelectedDate] = useState<string>(today);
   const [estadoFilter, setEstadoFilter] = useState<string>("Todos");
@@ -117,6 +126,22 @@ export function AdminDashboard({ adminUser }: AdminDashboardProps) {
       setLoading(false);
     }
   }, [selectedDate, estadoFilter, searchQuery, router]);
+
+  const loadTatuadores = useCallback(async () => {
+    try {
+      const res = await fetch("/api/admin/tatuadores", { cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as { tatuadores?: Tatuador[] };
+        setTatuadores(data.tatuadores ?? []);
+      }
+    } catch {
+      // Silencioso si aún no se ejecuta la migración ERP
+    }
+  }, []);
+
+  useEffect(() => {
+    void loadTatuadores();
+  }, [loadTatuadores]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -235,6 +260,72 @@ export function AdminDashboard({ adminUser }: AdminDashboardProps) {
       </header>
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {/* Navegación principal: Citas / CRM / ERP */}
+        <nav
+          aria-label="Módulos del panel de administración"
+          className="grid grid-cols-3 gap-2 rounded-2xl border border-gold/25 bg-charcoal p-1.5"
+        >
+          <button
+            type="button"
+            onClick={() => setActiveTab("citas")}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              activeTab === "citas"
+                ? "bg-gold-gradient text-obsidian shadow-gold-sm"
+                : "text-slateink hover:bg-obsidian hover:text-white"
+            }`}
+          >
+            <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">Citas y Corte</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("crm")}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              activeTab === "crm"
+                ? "bg-gold-gradient text-obsidian shadow-gold-sm"
+                : "text-slateink hover:bg-obsidian hover:text-white"
+            }`}
+          >
+            <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">CRM Clientes</span>
+            {crmPendingCount > 0 && (
+              <span
+                className={`rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                  activeTab === "crm"
+                    ? "bg-obsidian text-gold"
+                    : "bg-amber-400/20 text-amber-300"
+                }`}
+              >
+                {crmPendingCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab("erp")}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2.5 text-xs font-semibold uppercase tracking-wider transition-all ${
+              activeTab === "erp"
+                ? "bg-gold-gradient text-obsidian shadow-gold-sm"
+                : "text-slateink hover:bg-obsidian hover:text-white"
+            }`}
+          >
+            <BarChart3 className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span className="truncate">ERP Estudio</span>
+          </button>
+        </nav>
+
+        {activeTab === "crm" && (
+          <CrmModule onPendingCountChange={setCrmPendingCount} />
+        )}
+
+        {activeTab === "erp" && (
+          <ErpModule onTatuadoresUpdated={() => void loadTatuadores()} />
+        )}
+
+        {activeTab === "citas" && (
+          <>
         {/* Selector de Fecha / Corte de Caja */}
         <section className="luxury-card p-4 sm:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
@@ -518,6 +609,14 @@ export function AdminDashboard({ adminUser }: AdminDashboardProps) {
                             <p className="line-clamp-2">
                               {item.trabajo_realizado}
                             </p>
+                            {item.tatuador_nombre && (
+                              <span className="mt-1 inline-block rounded border border-gold/25 bg-gold/5 px-1.5 py-0.5 text-[10px] text-gold-muted">
+                                Tatuador: {item.tatuador_nombre}
+                                {item.porcentaje_comision
+                                  ? ` (${item.porcentaje_comision}%)`
+                                  : ""}
+                              </span>
+                            )}
                           </td>
                           <td className="whitespace-nowrap px-4 py-3.5 text-right font-semibold text-white">
                             {formatMXN(item.cantidad)}
@@ -698,6 +797,8 @@ export function AdminDashboard({ adminUser }: AdminDashboardProps) {
             </>
           )}
         </section>
+          </>
+        )}
       </main>
 
       <ReservationModal
@@ -705,6 +806,7 @@ export function AdminDashboard({ adminUser }: AdminDashboardProps) {
         mode={modalMode}
         defaultDate={selectedDate}
         reservacion={activeReservacion}
+        tatuadores={tatuadores}
         onClose={() => setModalOpen(false)}
         onSaved={() => void fetchDashboard()}
       />
