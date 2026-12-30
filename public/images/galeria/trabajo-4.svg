@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg4" cx="50%" cy="48%" r="60%">
+      <stop offset="0%" stop-color="#1B1812"/>
+      <stop offset="100%" stop-color="#080808"/>
+    </radialGradient>
+    <linearGradient id="gold4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9A7624"/>
+      <stop offset="50%" stop-color="#F2DC94"/>
+      <stop offset="100%" stop-color="#9A7624"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg4)"/>
+  <rect x="34" y="34" width="732" height="732" rx="18" stroke="url(#gold4)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Filigranas caligráficas -->
+  <path d="M165 270 C245 215, 345 215, 400 250 C455 215, 555 215, 635 270" stroke="url(#gold4)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M210 285 C285 250, 355 255, 400 278 C445 255, 515 250, 590 285" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.2"/>
+  <path d="M165 440 C245 495, 345 495, 400 460 C455 495, 555 495, 635 440" stroke="url(#gold4)" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M210 425 C285 460, 355 455, 400 432 C445 455, 515 460, 590 425" stroke="#FFFFFF" stroke-opacity="0.3" stroke-width="1.2"/>
+  <!-- Tipografía protagonista -->
+  <text x="400" y="355" text-anchor="middle" fill="#FFFFFF" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="64" letter-spacing="4">Arte en tu Piel</text>
+  <line x1="255" y1="382" x2="545" y2="382" stroke="url(#gold4)" stroke-width="1.2" stroke-opacity="0.7"/>
+  <text x="400" y="410" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="16" letter-spacing="9">CALIGRAFÍA DE AUTOR</text>
+  <polygon points="400,205 408,217 400,229 392,217" fill="url(#gold4)"/>
+  <polygon points="400,485 408,497 400,509 392,497" fill="url(#gold4)"/>
+  <text x="400" y="655" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="18" letter-spacing="8">WLC ESTUDIO</text>
+  <text x="400" y="688" text-anchor="middle" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="13" letter-spacing="5">LETTERING &amp; SCRIPT</text>
+</svg>

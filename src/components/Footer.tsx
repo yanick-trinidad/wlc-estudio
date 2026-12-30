@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { MessageCircle, Lock, Clock } from "lucide-react";
+import { MessageCircle, Lock, Clock, Instagram } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { buildGeneralInquiryWhatsAppUrl } from "@/lib/whatsapp";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
 
 export function Footer() {
   const whatsappUrl = buildGeneralInquiryWhatsAppUrl();
@@ -44,7 +45,16 @@ export function Footer() {
           </div>
 
           {/* Enlaces rápidos */}
-          <div className="flex flex-wrap items-center gap-3 md:justify-end">
+          <div className="flex flex-wrap items-center gap-2.5 md:justify-end">
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-gold/35 bg-obsidian px-3.5 py-2 text-xs font-medium text-gold transition-colors hover:bg-gold hover:text-obsidian"
+            >
+              <Instagram className="h-3.5 w-3.5" aria-hidden="true" />
+              {INSTAGRAM_HANDLE}
+            </a>
             <a
               href={whatsappUrl}
               target="_blank"
@@ -52,7 +62,7 @@ export function Footer() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-gold/35 bg-obsidian px-3.5 py-2 text-xs font-medium text-gold transition-colors hover:bg-gold hover:text-obsidian"
             >
               <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              Cotizar
+              WhatsApp
             </a>
             <Link
               href="/admin"

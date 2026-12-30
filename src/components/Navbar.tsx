@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Lock, Calendar } from "lucide-react";
+import { Menu, X, Lock, Calendar, Instagram } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
 
 const NAV_LINKS = [
   { href: "#inicio", label: "Inicio" },
   { href: "#estilos", label: "Estilos" },
+  { href: "#galeria", label: "Galería" },
+  { href: "#guia", label: "Guía" },
   { href: "#reservar", label: "Reservar" },
 ];
 
@@ -53,7 +56,17 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title={`Instagram ${INSTAGRAM_HANDLE}`}
+            aria-label={`Visitar Instagram ${INSTAGRAM_HANDLE}`}
+            className="inline-flex items-center justify-center rounded-lg border border-gold/30 bg-gold/5 p-2 text-gold transition-colors hover:border-gold hover:bg-gold hover:text-obsidian"
+          >
+            <Instagram className="h-4 w-4" aria-hidden="true" />
+          </a>
           <Link
             href="/admin"
             className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-3 py-2 text-xs font-medium text-slateink transition-colors hover:border-gold/40 hover:text-gold"
@@ -106,6 +119,16 @@ export function Navbar() {
             >
               <Calendar className="h-4 w-4" aria-hidden="true" />
               Agendar mi cita
+            </a>
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="btn-outline-gold w-full py-2.5 text-xs uppercase tracking-wider"
+            >
+              <Instagram className="h-4 w-4" aria-hidden="true" />
+              Instagram {INSTAGRAM_HANDLE}
             </a>
             <Link
               href="/admin"

@@ -14,6 +14,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   images: {
     unoptimized: false,
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
   poweredByHeader: false,
   async headers() {

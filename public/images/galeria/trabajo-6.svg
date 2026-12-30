@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg6" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1C1912"/>
+      <stop offset="100%" stop-color="#070707"/>
+    </radialGradient>
+    <linearGradient id="gold6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DC94"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8C6B1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg6)"/>
+  <rect x="34" y="34" width="732" height="732" rx="18" stroke="url(#gold6)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Composición de renovación / Fénix geométrico de alto contraste -->
+  <circle cx="400" cy="350" r="195" stroke="url(#gold6)" stroke-opacity="0.28" stroke-width="1.5"/>
+  <circle cx="400" cy="350" r="145" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
+  <!-- Plumas / Capas de cobertura -->
+  <path d="M400 165 C460 225, 495 305, 400 545 C305 305, 340 225, 400 165 Z" fill="#0C0C0C" stroke="url(#gold6)" stroke-width="3"/>
+  <path d="M400 195 C435 245, 460 305, 400 500 C340 305, 365 245, 400 195 Z" fill="#141414" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M365 245 C270 255, 225 320, 210 385 C275 375, 320 390, 368 430" stroke="url(#gold6)" stroke-width="2.2" fill="#0B0B0B" fill-opacity="0.7"/>
+  <path d="M435 245 C530 255, 575 320, 590 385 C525 375, 480 390, 432 430" stroke="url(#gold6)" stroke-width="2.2" fill="#0B0B0B" fill-opacity="0.7"/>
+  <line x1="400" y1="165" x2="400" y2="545" stroke="url(#gold6)" stroke-width="1.8"/>
+  <circle cx="400" cy="335" r="24" fill="#080808" stroke="url(#gold6)" stroke-width="2.5"/>
+  <polygon points="400,318 412,335 400,352 388,335" fill="url(#gold6)"/>
+  <text x="400" y="655" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="18" letter-spacing="8">WLC ESTUDIO</text>
+  <text x="400" y="688" text-anchor="middle" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="13" letter-spacing="5">COBERTURAS &amp; PROYECTOS</text>
+</svg>

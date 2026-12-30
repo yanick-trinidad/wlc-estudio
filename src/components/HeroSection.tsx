@@ -4,9 +4,11 @@ import {
   ShieldCheck,
   Sparkles,
   Award,
+  Instagram,
 } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { buildGeneralInquiryWhatsAppUrl } from "@/lib/whatsapp";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
 
 const HIGHLIGHTS = [
   {
@@ -74,7 +76,7 @@ export function HeroSection() {
         </p>
 
         {/* Botones CTA */}
-        <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:gap-4">
+        <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:gap-4">
           <a
             href="#reservar"
             className="btn-gold w-full px-7 py-3.5 text-xs uppercase tracking-[0.18em] sm:w-auto"
@@ -90,6 +92,15 @@ export function HeroSection() {
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Cotizar por WhatsApp
+          </a>
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-charcoal/80 px-6 py-3.5 text-xs font-medium uppercase tracking-[0.18em] text-ivory transition-colors hover:border-gold/55 hover:text-gold sm:w-auto"
+          >
+            <Instagram className="h-4 w-4 text-gold" aria-hidden="true" />
+            {INSTAGRAM_HANDLE}
           </a>
         </div>
 

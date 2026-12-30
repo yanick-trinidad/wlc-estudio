@@ -12,6 +12,7 @@ import {
   Loader2,
   AlertCircle,
   RotateCcw,
+  Instagram,
 } from "lucide-react";
 import type { Reservacion } from "@/types/reservacion";
 import { formatFechaES, formatHora12h, getTodayDateString } from "@/lib/format";
@@ -19,6 +20,7 @@ import {
   buildReservationWhatsAppUrl,
   buildGeneralInquiryWhatsAppUrl,
 } from "@/lib/whatsapp";
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from "@/lib/social";
 
 const STYLE_CHIPS = [
   "Blackwork",
@@ -182,7 +184,7 @@ export function ReservationSection() {
                 </li>
               </ol>
 
-              <div className="pt-2">
+              <div className="space-y-2.5 pt-2">
                 <a
                   href={draftWhatsAppUrl}
                   target="_blank"
@@ -191,6 +193,15 @@ export function ReservationSection() {
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Hablar directo por WhatsApp
+                </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-obsidian px-5 py-3 text-xs font-medium uppercase tracking-[0.16em] text-ivory transition-colors hover:border-gold/55 hover:text-gold"
+                >
+                  <Instagram className="h-4 w-4 text-gold" aria-hidden="true" />
+                  Contactar en Instagram ({INSTAGRAM_HANDLE})
                 </a>
               </div>
             </div>

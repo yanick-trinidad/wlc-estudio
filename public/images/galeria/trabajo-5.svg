@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" fill="none">
+  <defs>
+    <radialGradient id="bg5" cx="50%" cy="45%" r="58%">
+      <stop offset="0%" stop-color="#1D1711"/>
+      <stop offset="100%" stop-color="#070707"/>
+    </radialGradient>
+    <linearGradient id="gold5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F2DC94"/>
+      <stop offset="50%" stop-color="#D4AF37"/>
+      <stop offset="100%" stop-color="#8C6B1F"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#bg5)"/>
+  <rect x="34" y="34" width="732" height="732" rx="18" stroke="url(#gold5)" stroke-opacity="0.35" stroke-width="1.5"/>
+  <!-- Daga clásica tradicional -->
+  <path d="M400 125 L418 195 H382 Z" fill="url(#gold5)"/>
+  <rect x="389" y="195" width="22" height="62" rx="4" fill="#141414" stroke="url(#gold5)" stroke-width="3"/>
+  <path d="M325 258 H475 C460 278, 435 284, 400 284 C365 284, 340 278, 325 258 Z" fill="url(#gold5)"/>
+  <path d="M382 284 H418 L400 570 Z" fill="#151515" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="400" y1="284" x2="400" y2="555" stroke="url(#gold5)" stroke-width="2"/>
+  <!-- Rosa tradicional envolviendo la hoja -->
+  <g stroke-width="3">
+    <path d="M315 390 C285 335, 345 295, 400 325 C455 295, 515 335, 485 390 C505 445, 445 485, 400 462 C355 485, 295 445, 315 390 Z" fill="#0B0B0B" stroke="#FFFFFF"/>
+    <path d="M342 388 C328 352, 365 328, 400 348 C435 328, 472 352, 458 388 C468 424, 432 448, 400 432 C368 448, 332 424, 342 388 Z" fill="#141414" stroke="url(#gold5)"/>
+    <circle cx="400" cy="390" r="26" fill="#0A0A0A" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M388 390 C388 378, 412 378, 412 390 C412 400, 396 400, 396 390" stroke="url(#gold5)" stroke-width="2.5"/>
+  </g>
+  <!-- Hojas firmes -->
+  <path d="M300 415 C245 425, 225 460, 265 485 C300 475, 315 445, 300 415 Z" fill="#0E0E0E" stroke="url(#gold5)" stroke-width="2.5"/>
+  <path d="M500 415 C555 425, 575 460, 535 485 C500 475, 485 445, 500 415 Z" fill="#0E0E0E" stroke="url(#gold5)" stroke-width="2.5"/>
+  <text x="400" y="655" text-anchor="middle" fill="#D4AF37" font-family="Georgia, serif" font-size="18" letter-spacing="8">WLC ESTUDIO</text>
+  <text x="400" y="688" text-anchor="middle" fill="#9CA3AF" font-family="Arial, sans-serif" font-size="13" letter-spacing="5">TRADICIONAL CLÁSICO</text>
+</svg>
